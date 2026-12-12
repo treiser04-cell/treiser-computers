@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+  />
+  <title>Трейсер Компьютерс — Сборка, обслуживание, диагностика ПК и консультации в СПб</title>
+  <meta
+    name="description"
+    content="Трейсер Компьютерс (Данил), Санкт-Петербург, м. Пушкинская. Сборка ПК под любой бюджет от 1 500 ₽, платная консультация, чистка от пыли и замена термопасты (2 000 ₽), диагностика (0 ₽ в мастерской / 700 ₽ выезд). Полная гарантия 7 дней, гарантия на бесплатную работу 30 дней."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <rect x="9" y="9" width="6" height="6" rx="1" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ТРЕЙСЕР КОМПЬЮТЕРС</strong>
+          <small>МАСТЕР ДАНИЛ · СПБ · 24/7</small>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="#services">Услуги и цены</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#portfolio">Сборки</a>
+        <a href="#process">Как работаю</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Связаться</a>
+        <button
+          class="burger-btn"
+          id="burgerBtn"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="#services">Услуги и цены</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#portfolio">Сборки ПК</a>
+        <a href="#process">Как проходит работа</a>
+        <a href="#faq">Частые вопросы</a>
+        <a href="#contact" class="btn btn-primary">Оставить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Санкт-Петербург · м. Пушкинская · Ежедневно 24/7</span>
+          </div>
+
+          <h1>
+            Трейсер Компьютерс —
+            <span class="text-accent">клёвая сборка ПК</span>,
+            чистка и диагностика
+          </h1>
+
+          <p class="hero-lead">
+            Меня зовут Данил. Собираю компьютеры под абсолютно любой бюджет с аккуратным кабель-менеджментом,
+            провожу платные консультации по подбору железа, делаю полную чистку с заменой термопасты и
+            диагностику в мастерской или с выездом по СПб.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#portfolio" class="btn btn-primary">Посмотреть сборки</a>
+            <a href="#calculator" class="btn btn-ghost">Калькулятор цен</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-card">
+              <dt>Сборка ПК</dt>
+              <dd>от 1 500 ₽</dd>
+            </div>
+            <div class="metric-card">
+              <dt>Полная гарантия</dt>
+              <dd>7 дней</dd>
+            </div>
+            <div class="metric-card">
+              <dt>На бесплатную работу</dt>
+              <dd>30 дней гарантии</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img
+              src="assets/hero-pc.jpg"
+              alt="Кастомный игровой и рабочий ПК в тёмном корпусе с аккуратным кабель-менеджментом"
+              loading="eager"
+            />
+            <div class="hero-badge">
+              <span class="mono">СПБ · ПУШКИНСКАЯ</span>
+              <span class="badge-sep">·</span>
+              <span class="mono">ВЫЕЗД И МАСТЕРСКАЯ 24/7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow mono">// УСЛУГИ И ПРАЙС</span>
+          <h2>Что делаю и сколько это стоит</h2>
+          <p>
+            Работаю у себя (м. Пушкинская, р-н Красноармейских улиц / ул. Чайковского) или с выездом к вам по Санкт-Петербургу 24/7.
+            Все цены согласуем заранее.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- 1. Paid Consultation -->
+          <article class="service-card service-featured">
+            <div class="service-top">
+              <span class="tag tag-primary">Консультация</span>
+              <span class="price-tag mono">Платная</span>
+            </div>
+            <h3>Платная консультация по ПК</h3>
+            <p>
+              Детальный разбор вашей задачи: помощь с подбором комплектующих под любой бюджет, проверка совместимости,
+              оценка апгрейда или разбор симптомов неисправности.
+            </p>
+            <ul class="check-list">
+              <li>Подбор оптимальной конфигурации под игры, работу или учёбу</li>
+              <li>Проверка вашей корзины комплектующих перед покупкой</li>
+              <li>Уточнить стоимость и записаться можно напрямую в контактах</li>
+            </ul>
+            <a href="#contact" class="service-link">Перейти к контактам для консультации →</a>
+          </article>
+
+          <!-- 2. Cleaning & thermal paste -->
+          <article class="service-card">
+            <div class="service-top">
+              <span class="tag">Обслуживание</span>
+              <span class="price-tag mono">2 000 ₽</span>
+            </div>
+            <h3>Чистка от пыли и замена термопасты</h3>
+            <p>
+              Полное обслуживание всего компьютера, чтобы вернуть тишину, снизить температуры
+              и убрать перегрев процессора и видеокарты.
+            </p>
+            <ul class="check-list">
+              <li>Полная чистка всего компьютера от пыли</li>
+              <li>Замена термопасты на ключевых узлах</li>
+              <li>Проверка температур и стабильности работы</li>
+            </ul>
+            <a href="#calculator" class="service-link" data-preset="maintenance">Рассчитать в калькуляторе →</a>
+          </article>
+
+          <!-- 3. Diagnostics & On-site visit -->
+          <article class="service-card">
+            <div class="service-top">
+              <span class="tag">Диагностика и выезд</span>
+              <span class="price-tag mono">0 ₽ / 700 ₽</span>
+            </div>
+            <h3>Диагностика и выезд мастера</h3>
+            <p>
+              Если приносите компьютер ко мне в мастерскую — диагностика бесплатная.
+              Если удобнее, чтобы я приехал к вам — выезд мастера + диагностика стоят 700 ₽.
+            </p>
+            <ul class="check-list">
+              <li>Диагностика при визите в мастерскую — бесплатно (0 ₽)</li>
+              <li>Диагностика на выезде по СПб — 700 ₽</li>
+              <li>Поиск неисправности и согласование дальнейших шагов</li>
+            </ul>
+            <a href="#calculator" class="service-link" data-preset="visit_diag">Выбрать диагностику →</a>
+          </article>
+
+          <!-- 4. Custom PC Build -->
+          <article class="service-card">
+            <div class="service-top">
+              <span class="tag">Сборка и настройка</span>
+              <span class="price-tag mono">от 1 500 ₽</span>
+            </div>
+            <h3>Сборка ПК под заказ</h3>
+            <p>
+              Собираю компьютеры под игры, работу и любые задачи с аккуратным кабель-менеджментом.
+              При необходимости добавим систему, драйверы и настройку BIOS.
+            </p>
+            <ul class="check-list">
+              <li>Сборка ПК под заказ — от 1 500 ₽</li>
+              <li>Установка оригинальной Windows 11 — 3 000 ₽ (зависит от версии)</li>
+              <li>Установка драйверов — 1 500 ₽</li>
+              <li>Настройка BIOS (обновление BIOS, профилей памяти, вентиляторов) — 3 000 ₽</li>
+            </ul>
+            <a href="#calculator" class="service-link" data-preset="build">Рассчитать сборку →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator -->
+    <section class="section section-alt" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow mono">// ПРОЗРАЧНЫЙ ПРАЙС</span>
+          <h2>Калькулятор стоимости работ</h2>
+          <p>
+            Выберите услугу и дополнительные опции — расчёт обновится сразу и легко перенесётся в заявку.
+            Если нужна консультация — нажмите вкладку «Просто консультация», она сразу перекинет к контактам.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <div class="calc-group">
+              <label class="calc-label">1. Основная услуга</label>
+              <div class="preset-tabs" role="tablist" aria-label="Выбор типа услуги">
+                <button type="button" class="preset-tab preset-tab-consult" data-service="consultation" data-base="0">
+                  <strong>Просто консультация</strong>
+                  <span>Платная консультация · переход в контакты</span>
+                </button>
+                <button type="button" class="preset-tab" data-service="maintenance" data-base="2000">
+                  <strong>Чистка и термопаста ПК</strong>
+                  <span>2 000 ₽</span>
+                </button>
+                <button type="button" class="preset-tab" data-service="repair" data-base="0">
+                  <strong>Диагностика в мастерской</strong>
+                  <span>Бесплатно (0 ₽)</span>
+                </button>
+                <button type="button" class="preset-tab" data-service="visit_diag" data-base="700">
+                  <strong>Диагностика на выезде</strong>
+                  <span>700 ₽</span>
+                </button>
+                <button type="button" class="preset-tab is-active" data-service="build" data-base="1500">
+                  <strong>Сборка ПК</strong>
+                  <span>от 1 500 ₽</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <label class="calc-label">2. Дополнительные услуги</label>
+              <div class="extras-list">
+                <label class="extra-item">
+                  <input type="checkbox" class="extra-checkbox" data-key="win11" value="3000" data-label="Установка оригинальной Windows 11" />
+                  <span class="extra-box" aria-hidden="true"></span>
+                  <span class="extra-text">
+                    <strong>Установка оригинальной Windows 11</strong>
+                    <small>Итоговая цена зависит от версии</small>
+                  </span>
+                  <span class="extra-price mono">+3 000 ₽</span>
+                </label>
+
+                <label class="extra-item">
+                  <input type="checkbox" class="extra-checkbox" data-key="drivers" value="1500" data-label="Установка драйверов" />
+                  <span class="extra-box" aria-hidden="true"></span>
+                  <span class="extra-text">
+                    <strong>Установка драйверов</strong>
+                    <small>Чипсет, видеокарта, звук, сеть и периферия</small>
+                  </span>
+                  <span class="extra-price mono">+1 500 ₽</span>
+                </label>
+
+                <label class="extra-item">
+                  <input type="checkbox" class="extra-checkbox" data-key="bios" value="3000" data-label="Настройка BIOS (обновление BIOS, профилей памяти, вентиляторов)" />
+                  <span class="extra-box" aria-hidden="true"></span>
+                  <span class="extra-text">
+                    <strong>Настройка BIOS</strong>
+                    <small>Обновление BIOS, обновление профилей памяти, настройка вентиляторов</small>
+                  </span>
+                  <span class="extra-price mono">+3 000 ₽</span>
+                </label>
+
+                <label class="extra-item" id="cleaningExtraRow">
+                  <input type="checkbox" class="extra-checkbox" data-key="cleaning" value="2000" data-label="Чистка от пыли и замена термопасты всего ПК" />
+                  <span class="extra-box" aria-hidden="true"></span>
+                  <span class="extra-text">
+                    <strong>Чистка от пыли и замена термопасты всего ПК</strong>
+                    <small>Комплексное ТО с заменой термоинтерфейса</small>
+                  </span>
+                  <span class="extra-price mono">+2 000 ₽</span>
+                </label>
+
+                <label class="extra-item" id="visitExtraRow">
+                  <input type="checkbox" class="extra-checkbox" data-key="visit" value="700" data-label="Выезд мастера к вам + диагностика" />
+                  <span class="extra-box" aria-hidden="true"></span>
+                  <span class="extra-text">
+                    <strong>Выезд мастера к вам + диагностика</strong>
+                    <small>Выезд по Санкт-Петербургу и диагностика на месте</small>
+                  </span>
+                  <span class="extra-price mono">+700 ₽</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <div class="summary-header">
+              <span class="mono">ОЦЕНКА РАБОТ</span>
+              <span class="summary-badge">Трейсер Компьютерс</span>
+            </div>
+
+            <div class="summary-price" id="calcTotal">от 1 500 ₽</div>
+            <p class="summary-note" id="calcTime">Полная гарантия 7 дней · Гарантия на бесплатную работу 30 дней</p>
+
+            <div class="summary-breakdown">
+              <h4>Выбрано:</h4>
+              <ul id="calcBreakdown"></ul>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="applyCalcBtn">
+              Перенести расчёт в заявку
+            </button>
+            <p class="summary-disclaimer">
+              * Точная стоимость для Windows и сборки уточняется перед началом работы. Детали оплачиваются отдельно.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow mono">// ПОРТФОЛИО И ЦЕНОВЫЕ КАТЕГОРИИ</span>
+          <h2>Сборки под разные бюджеты</h2>
+          <p>
+            Единый стиль сборки и тестирования: от первого бюджетного ПК до систем хай-энд уровня.
+            А если не хотите выбирать из шаблонов — соберу компьютер индивидуально под ваш бюджет.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- 1. Featured Any-Budget Card -->
+          <article class="work-card work-card-featured">
+            <div class="work-media">
+              <img
+                src="assets/pc-custom-budget.svg"
+                alt="Красивый панорамный корпус ПК на бело-сером мраморном столе с зелёным растением"
+                loading="lazy"
+              />
+              <span class="work-chip mono">CUSTOM // ВАШ БЮДЖЕТ</span>
+            </div>
+            <div class="work-body">
+              <h3>Сборка на ВАШ АБСОЛЮТНО БЮДЖЕТ</h3>
+              <p>
+                Подберём красивый корпус, процессор, видеокарту и охлаждение ровно под ваши задачи и сумму:
+                хоть компактный офисный ПК, хоть эффектный аквариум со стеклом и аккуратной подсветкой.
+                Сборка с чистой укладкой проводов и проверкой совместимости.
+              </p>
+              <div class="work-links">
+                <a href="#calculator" class="btn btn-primary btn-sm">Услуга сборки ПК (от 1 500 ₽)</a>
+                <a href="#contact" class="btn btn-ghost btn-sm">Платная консультация</a>
+              </div>
+              <div class="work-specs mono">
+                <span>Сборка от 1 500 ₽ · Консультация платная</span>
+                <span>Под любые задачи</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Real Photo 35 000 ₽ -->
+          <article class="work-card">
+            <div class="work-media">
+              <img
+                src="assets/pc-35k.webp"
+                alt="Игровая сборка ПК за 35 000 рублей: процессор Ryzen 5 пятого поколения и видеокарта GTX 1660"
+                loading="lazy"
+              />
+              <span class="work-chip mono">ENTRY // 35 000 ₽</span>
+            </div>
+            <div class="work-body">
+              <h3>Бюджетная сборка · 35&nbsp;000&nbsp;₽</h3>
+              <p>
+                Отличный вариант для Full HD игр, учёбы и работы: процессор <strong>Ryzen 5 (5-е поколение)</strong>
+                и видеокарта <strong>GTX 1660</strong>. Чистая укладка проводов и аккуратный белый корпус.
+              </p>
+              <div class="work-specs mono">
+                <span>Ryzen 5 (5-е пок.) + GTX 1660</span>
+                <span>35 000 ₽</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Mid Tier up to 65 000 ₽ ("Средняя прожарка") -->
+          <article class="work-card">
+            <div class="work-media">
+              <img
+                src="assets/pc-mid.svg"
+                alt="Сборка ПК Средняя прожарка до 65 000 рублей: Ryzen 7 5700X, 16 ГБ ОЗУ и видеокарта RTX 2060 Super или RTX 2070"
+                loading="lazy"
+              />
+              <span class="work-chip mono">MID TIER // до 65 000 ₽</span>
+            </div>
+            <div class="work-body">
+              <h3>«Средняя прожарка» · до&nbsp;65&nbsp;000&nbsp;₽</h3>
+              <p>
+                Бодрая сборка в простом продуваемом корпусе со светящимися кулерами:
+                8-ядерный <strong>Ryzen 7 5700X</strong>, <strong>16 ГБ</strong> оперативной памяти
+                и видеокарта <strong>RTX 2060 Super / RTX 2070</strong>.
+              </p>
+              <div class="work-specs mono">
+                <span>R7 5700X · 16 ГБ · RTX 2060S/2070</span>
+                <span>до 65 000 ₽</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Sakura Tier up to 100 000 ₽ -->
+          <article class="work-card">
+            <div class="work-media">
+              <img
+                id="sakuraImg"
+                src="assets/pc-sakura.jpg"
+                data-outside="assets/pc-sakura.jpg"
+                data-inside="assets/pc-sakura-inside.jpg"
+                alt="Сборка ПК Сакура до 100 000 рублей: процессор Core i5-14600KF, 16 ГБ ОЗУ и видеокарта уровня RTX"
+                loading="lazy"
+              />
+              <span class="work-chip mono">SAKURA // до 100 000 ₽</span>
+              <button
+                type="button"
+                class="work-view-btn mono"
+                id="sakuraToggleBtn"
+                data-view="outside"
+                aria-label="Переключить фото сборки Сакура: снаружи или внутри"
+              >
+                Вид внутри
+              </button>
+            </div>
+            <div class="work-body">
+              <h3>Сборка «Сакура» · до&nbsp;100&nbsp;000&nbsp;₽</h3>
+              <p>
+                Стильный белый кастомный корпус с авторским оформлением и жидкостным охлаждением:
+                процессор <strong>Intel Core i5-14600KF</strong>, <strong>16 ГБ</strong> оперативной памяти
+                и видеокарта уровня <strong>RTX</strong>.
+              </p>
+              <div class="work-specs mono">
+                <span>i5-14600KF · 16 ГБ · RTX</span>
+                <span>до 100 000 ₽</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. High-End Tier 140 000+ ₽ (PREDATOR) -->
+          <article class="work-card">
+            <div class="work-media">
+              <img
+                src="assets/pc-predator.jpg"
+                alt="Сборка PREDATOR Хищник от 140 000 рублей: процессор Ryzen 9 9800X3D, 32 ГБ ОЗУ и видеокарта RTX"
+                loading="lazy"
+              />
+              <span class="work-chip mono">HIGH-END // от 140 000 ₽</span>
+            </div>
+            <div class="work-body">
+              <h3>PREDATOR «Хищник» · от&nbsp;140&nbsp;000&nbsp;₽</h3>
+              <p>
+                Флагманская сборка для максимального FPS и тяжёлых задач: топовый процессор
+                <strong>Ryzen 9 9800X3D</strong>, <strong>32 ГБ</strong> оперативной памяти,
+                жидкостное охлаждение и мощная видеокарта серии <strong>RTX</strong>.
+              </p>
+              <div class="work-specs mono">
+                <span>Ryzen 9 9800X3D · 32 ГБ · RTX</span>
+                <span>от 140 000 ₽</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow mono">// КАК Я РАБОТАЮ</span>
+          <h2>4 простых шага до готового ПК</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num mono">01</span>
+            <h3>Связь 24/7</h3>
+            <p>Пишите в Telegram (@Treiserrr) или звоните 8 999 241-58-68 — при необходимости проведём платную консультацию.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num mono">02</span>
+            <h3>Чистка или диагностика</h3>
+            <p>В мастерской диагностика бесплатна (0 ₽), либо приеду к вам по СПб с диагностикой за 700 ₽.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num mono">03</span>
+            <h3>Сборка и настройка</h3>
+            <p>Выполняю сборку, чистку, установку Windows 11, драйверов и настройку BIOS.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num mono">04</span>
+            <h3>Выдача и гарантия</h3>
+            <p>Полная гарантия — 7 дней, а гарантия на бесплатную работу — 30 дней.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow mono">// ЧЕСТНЫЕ ОТВЕТЫ</span>
+          <h2>Частые вопросы</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Где вы находитесь и сколько стоит выезд?</summary>
+            <p>
+              Я работаю в Санкт-Петербурге (м. Пушкинская, район Красноармейских улиц и ул. Чайковского),
+              ежедневно 24/7. Если приносите компьютер в мастерскую — диагностика бесплатная (0 ₽).
+              Выезд мастера к вам по городу + диагностика стоят 700 ₽.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Как устроена консультация и сборка на свой бюджет?</summary>
+            <p>
+              Консультация по подбору железа и разбору вашей задачи — платная, её формат и стоимость обсуждаем в
+              Telegram или по телефону. Если хотите сборку на ваш бюджет — напишите сумму и задачи,
+              соберём оптимальный ПК от 1 500 ₽ за работу.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Какие условия гарантии?</summary>
+            <p>
+              Полная гарантия составляет 7 дней, а гарантия на бесплатную работу — 30 дней.
+              На новые комплектующие дополнительно действует гарантия магазина/производителя.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Request -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow mono">// КОНТАКТЫ · ТРЕЙСЕР КОМПЬЮТЕРС</span>
+          <h2>Напишите Данилу — на связи ежедневно 24/7</h2>
+          <p>
+            Санкт-Петербург, м. Пушкинская (Красноармейская / ул. Чайковского).
+            Приём в мастерской или выезд к вам. Заполните форму или напишите напрямую в удобный сервис:
+          </p>
+
+          <div class="contact-cards">
+            <a href="https://t.me/Treiserrr" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <span class="mono">TELEGRAM</span>
+              <strong>@Treiserrr</strong>
+              <small>Быстрее всего отвечаю 24/7 — можно сразу скинуть фото или список деталей</small>
+            </a>
+
+            <a href="tel:+79992415868" class="contact-card">
+              <span class="mono">ТЕЛЕФОН / WHATSAPP</span>
+              <strong>+7 (999) 241-58-68</strong>
+              <small>Ежедневно, 24/7 · Санкт-Петербург</small>
+            </a>
+
+            <a
+              href="https://www.avito.ru/user/d76761e47cdc05c3771249a7e75ee6ef/profile"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <span class="mono">AVITO ПРОФИЛЬ</span>
+              <strong>Трейсер Компьютерс на Авито</strong>
+              <small>Объявления, профиль и связь через Авито</small>
+            </a>
+          </div>
+        </div>
+
+        <form class="request-form" id="requestForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="clientName">Ваше имя</label>
+              <input id="clientName" name="name" type="text" maxlength="80" placeholder="Например, Алексей" required />
+            </div>
+            <div class="field">
+              <label for="clientContact">Telegram или телефон</label>
+              <input id="clientContact" name="contact" type="text" maxlength="100" placeholder="@username или +7..." required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="serviceType">Что нужно сделать</label>
+            <select id="serviceType" name="service">
+              <option value="Платная консультация">Платная консультация</option>
+              <option value="Чистка от пыли и замена термопасты (2 000 ₽)">Чистка от пыли и замена термопасты (2 000 ₽)</option>
+              <option value="Диагностика в мастерской (0 ₽)">Диагностика в мастерской (0 ₽)</option>
+              <option value="Диагностика на выезде (700 ₽)">Диагностика на выезде (700 ₽)</option>
+              <option value="Сборка ПК под заказ (от 1 500 ₽)">Сборка ПК под заказ (от 1 500 ₽)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="clientDetails">Детали задачи / бюджет / нужен ли выезд</label>
+            <textarea
+              id="clientDetails"
+              name="details"
+              rows="4"
+              maxlength="1500"
+              placeholder="Например: нужна сборка ПК под мой бюджет, или нужна чистка и замена термопасты..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сформировать заявку</button>
+            <button type="button" class="btn btn-ghost" id="copyPreviewBtn">Скопировать текст</button>
+          </div>
+
+          <div class="form-result" id="formResult" hidden>
+            <div class="form-result-head">
+              <strong>Заявка готова!</strong>
+              <span class="mono">Скопировано / готово к отправке</span>
+            </div>
+            <pre class="form-preview" id="formPreview"></pre>
+            <a
+              id="tgSendLink"
+              href="https://t.me/Treiserrr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              Открыть Telegram (@Treiserrr) и отправить
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Трейсер Компьютерс</strong> · Мастер Данил · Санкт-Петербург, м. Пушкинская
+      </div>
+      <div class="mono footer-note">
+        Ежедневно 24/7 · +7 (999) 241-58-68 · @Treiserrr
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

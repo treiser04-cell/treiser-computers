@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1019" />
+      <stop offset="100%" stop-color="#111927" />
+    </linearGradient>
+    <linearGradient id="cyanLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bgGrad)" />
+  <rect width="800" height="600" fill="url(#grid)" />
+
+  <!-- PC Case Outline -->
+  <rect x="130" y="75" width="540" height="450" rx="18" fill="#0d131f" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+  <rect x="150" y="95" width="500" height="410" rx="12" fill="#0a0f18" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" />
+
+  <!-- PSU Shroud -->
+  <rect x="150" y="405" width="500" height="100" rx="8" fill="#131b2b" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+  <text x="176" y="462" fill="#6f7c93" font-family="monospace" font-size="16" font-weight="600">PSU SHROUD · MODULAR ROUTING</text>
+
+  <!-- Motherboard -->
+  <rect x="195" y="130" width="275" height="250" rx="10" fill="#121a28" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+  <!-- CPU Socket / Cooler -->
+  <rect x="275" y="175" width="90" height="90" rx="12" fill="#182235" stroke="#38bdf8" stroke-width="2" />
+  <circle cx="320" cy="220" r="24" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="303" y="225" fill="#eef2f7" font-family="monospace" font-size="13" font-weight="700">CPU</text>
+
+  <!-- RAM slots -->
+  <rect x="385" y="175" width="10" height="90" rx="3" fill="#1f2b40" stroke="rgba(56,189,248,0.45)" />
+  <rect x="401" y="175" width="10" height="90" rx="3" fill="#1f2b40" stroke="rgba(56,189,248,0.45)" />
+  <rect x="417" y="175" width="10" height="90" rx="3" fill="#1f2b40" stroke="rgba(255,255,255,0.15)" />
+  <rect x="433" y="175" width="10" height="90" rx="3" fill="#1f2b40" stroke="rgba(255,255,255,0.15)" />
+
+  <!-- GPU -->
+  <rect x="215" y="295" width="320" height="54" rx="8" fill="#182234" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+  <rect x="232" y="317" width="180" height="6" rx="3" fill="url(#cyanLine)" />
+  <text x="430" y="327" fill="#9aa7bd" font-family="monospace" font-size="13">GPU · 12VHPWR</text>
+
+  <!-- Clean Cable Paths -->
+  <path d="M 470 220 H 515 Q 530 220 530 235 V 405" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+  <path d="M 245 130 V 112 Q 245 104 253 104 H 555 Q 565 104 565 114 V 405" stroke="rgba(56,189,248,0.55)" stroke-width="2.5" stroke-dasharray="6 5" />
+  <path d="M 480 349 V 382 Q 480 392 490 392 H 510 Q 520 392 520 405" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Airflow Arrows -->
+  <path d="M 595 165 H 550" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 562 157 L 548 165 L 562 173" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 595 235 H 550" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 562 227 L 548 235 L 562 243" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <path d="M 185 165 H 135" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 147 157 L 133 165 L 147 173" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Annotations -->
+  <circle cx="530" cy="220" r="5" fill="#38bdf8" />
+  <text x="546" y="198" fill="#38bdf8" font-family="monospace" font-size="13">24-PIN ATX</text>
+  <text x="540" y="378" fill="#34d399" font-family="monospace" font-size="13">INTAKE AIRFLOW</text>
+  <text x="165" y="488" fill="#38bdf8" font-family="monospace" font-size="13">DELTA_TEMP: -9°C AFTER REBUILD</text>
+</svg>

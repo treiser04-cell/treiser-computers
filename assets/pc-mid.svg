@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="wallM" x1="0" y1="0" x2="800" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c4c9d0" />
+      <stop offset="100%" stop-color="#d5d9e0" />
+    </linearGradient>
+    <linearGradient id="marbleM" x1="0" y1="410" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f3f6" />
+      <stop offset="100%" stop-color="#dde2e7" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="430" fill="url(#wallM)" />
+  <path d="M30 140 Q260 110 500 175 T790 145" stroke="rgba(255,255,255,0.2)" stroke-width="14" fill="none" />
+  <polygon points="0,425 800,405 800,600 0,600" fill="url(#marbleM)" />
+  <path d="M60 495 Q280 450 510 520 T780 480" stroke="rgba(120,130,145,0.26)" stroke-width="2.5" fill="none" />
+
+  <!-- Green Plant -->
+  <ellipse cx="675" cy="452" rx="50" ry="11" fill="rgba(0,0,0,0.12)" />
+  <path d="M642 372 L650 448 Q675 456 700 448 L708 372 Z" fill="#e8e6e1" stroke="#cac7bf" stroke-width="2" />
+  <path d="M675 370 C665 330 638 320 625 336 C640 352 658 360 675 370 Z" fill="#3f7c4a" />
+  <path d="M675 370 C684 326 716 314 732 332 C715 349 696 360 675 370 Z" fill="#529a5e" />
+  <path d="M675 366 C668 315 680 288 696 280 C698 308 690 338 675 366 Z" fill="#60ad6c" />
+
+  <!-- Shadow -->
+  <ellipse cx="370" cy="482" rx="175" ry="16" fill="rgba(0,0,0,0.22)" />
+
+  <!-- Mesh Mid-Tower Case -->
+  <rect x="225" y="95" width="290" height="378" rx="12" fill="#181e29" stroke="#2c3545" stroke-width="3" />
+  <!-- Mesh Front Strip -->
+  <rect x="470" y="106" width="34" height="356" rx="6" fill="#10151f" stroke="#334155" />
+  <circle cx="487" cy="180" r="14" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2" />
+  <circle cx="487" cy="250" r="14" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="2" />
+  <circle cx="487" cy="320" r="14" fill="rgba(52,211,153,0.28)" stroke="#34d399" stroke-width="2" />
+
+  <!-- Interior -->
+  <rect x="242" y="112" width="216" height="268" rx="8" fill="#0d121b" stroke="rgba(255,255,255,0.12)" />
+  <!-- PSU Shroud -->
+  <rect x="242" y="388" width="216" height="68" rx="6" fill="#141a26" stroke="rgba(255,255,255,0.08)" />
+  <text x="256" y="427" fill="#94a3b8" font-family="monospace" font-size="12">R7 5700X · RTX 2060S / 2070</text>
+
+  <!-- Tower Air Cooler -->
+  <rect x="295" y="160" width="74" height="86" rx="8" fill="#232c3d" stroke="#475569" stroke-width="2" />
+  <rect x="358" y="166" width="12" height="74" rx="4" fill="#38bdf8" />
+  <!-- RAM -->
+  <rect x="386" y="168" width="8" height="72" rx="2" fill="#94a3b8" />
+  <rect x="398" y="168" width="8" height="72" rx="2" fill="#94a3b8" />
+
+  <!-- Dual-Fan RTX 4060 GPU -->
+  <rect x="256" y="286" width="186" height="44" rx="7" fill="#1f293b" stroke="rgba(255,255,255,0.22)" />
+  <rect x="272" y="305" width="110" height="5" rx="2.5" fill="#38bdf8" />
+  <path d="M405 330 V 388" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+</svg>
