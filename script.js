@@ -245,8 +245,16 @@
     }
   }
 
-  function showPreview() {
+  const WEB3FORMS_KEY = 'd981d70e-01c7-4723-8192-49bc872f3e0a';
+  const submitBtn = document.getElementById('submitBtn');
+  const botcheckInput = document.getElementById('botcheck');
+  const formResultTitle = document.getElementById('formResultTitle');
+  const formResultStatus = document.getElementById('formResultStatus');
+
+  function showPreview(titleText = 'Заявка готова!', statusText = 'Скопировано / готово к отправке') {
     const message = buildRequestMessage();
+    if (formResultTitle) formResultTitle.textContent = titleText;
+    if (formResultStatus) formResultStatus.textContent = statusText;
     if (formPreview) formPreview.textContent = message;
     if (formResult) formResult.hidden = false;
     if (tgSendLink) {
@@ -259,14 +267,71 @@
   if (requestForm) {
     requestForm.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (botcheckInput?.checked) return;
+
       if (!clientName.value.trim() || !clientContact.value.trim() || !clientDetails.value.trim()) {
         const missingField = [clientName, clientContact, clientDetails].find((el) => !el.value.trim());
         missingField?.focus();
         missingField?.reportValidity();
         return;
       }
-      const message = showPreview();
+
+      const message = showPreview(
+        'Заявка сформирована!',
+        'Отправляем письмо на почту (или отправьте в Telegram)...',
+      );
       await copyToClipboard(message);
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `Новая заявка (${serviceSelect?.value || 'ПК'}) — Трейсер Компьютерс`,
+            from_name: 'Трейсер Компьютерс (сайт)',
+            name: clientName.value.trim(),
+            contact: clientContact.value.trim(),
+            service: serviceSelect?.value || 'Бесплатная консультация',
+            message: clientDetails.value.trim(),
+            botcheck: false,
+          }),
+        });
+
+        const rawText = await response.text();
+        let result = {};
+        try {
+          result = JSON.parse(rawText);
+        } catch {
+          result = {};
+        }
+
+        if (response.ok && result.success) {
+          showPreview('Заявка отправлена!', 'Письмо доставлено на почту мастера');
+        } else {
+          showPreview('Заявка сформирована!', 'Отправьте в Telegram @Treiserrr');
+        }
+      } catch {
+        showPreview('Заявка сформирована!', 'Нет связи с почтовым сервисом — отправьте в Telegram');
+      } finally {
+        clearTimeout(timeoutId);
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Отправить заявку';
+        }
+      }
     });
   }
 
