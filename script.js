@@ -1,9 +1,9 @@
 (() => {
   const SERVICE_META = {
     consultation: {
-      label: 'Консультация (платная)',
-      selectValue: 'Платная консультация',
-      time: 'Платная консультация · Переход к контактам',
+      label: 'Бесплатная консультация (наша фишка)',
+      selectValue: 'Бесплатная консультация',
+      time: 'Бесплатная консультация 24/7 · Переход к контактам',
       hideCleaningExtra: false,
       hideVisitExtra: false,
       priceNotePrefix: '',
@@ -138,7 +138,7 @@
     const total = state.basePrice + extrasSum;
 
     if (state.serviceKey === 'consultation') {
-      calcTotalEl.textContent = 'Платно (по запросу)';
+      calcTotalEl.textContent = '0 ₽ (Бесплатно)';
     } else {
       calcTotalEl.textContent = `${meta.priceNotePrefix}${formatRub(total)}`;
     }
@@ -146,7 +146,7 @@
 
     const lines = [
       state.serviceKey === 'consultation'
-        ? `${meta.label} — стоимость уточняется в контактах`
+        ? `${meta.label} — 0 ₽ (бесплатно)`
         : `${meta.label} — ${formatRub(state.basePrice)}`,
     ];
     extras.forEach((item) => {
@@ -209,7 +209,7 @@
           'Расчёт из калькулятора:',
           ...lines.map((l) => `- ${l}`),
           state.serviceKey === 'consultation'
-            ? 'Формат: Платная консультация'
+            ? 'Формат: Бесплатная консультация (0 ₽)'
             : `Ориентировочно: ${meta.priceNotePrefix}${formatRub(total)}`,
           '',
           'Комментарий по ПК / задаче: ',
@@ -224,7 +224,7 @@
   function buildRequestMessage() {
     const name = clientName?.value.trim() || 'Не указано';
     const contact = clientContact?.value.trim() || 'Не указано';
-    const service = serviceSelect?.value || 'Платная консультация';
+    const service = serviceSelect?.value || 'Бесплатная консультация';
     const details = clientDetails?.value.trim() || 'Нужна консультация';
 
     return [
