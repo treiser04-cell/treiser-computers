@@ -514,7 +514,7 @@
           <div class="step-card">
             <span class="step-num mono">01</span>
             <h3>Связь 24/7</h3>
-            <p>Пишите в Telegram (@Treiserrr) или звоните 8 999 241-58-68 — проведём бесплатную консультацию.</p>
+            <p>Пишите в MAX (без VPN), Telegram (@Treiserrr) или звоните 8 999 241-58-68 — проведём бесплатную консультацию.</p>
           </div>
           <div class="step-card">
             <span class="step-num mono">02</span>
@@ -557,7 +557,7 @@
             <summary>Как устроена консультация и сборка на свой бюджет?</summary>
             <p>
               Бесплатная консультация — наша главная фишка! Помогу с подбором железа и разбором вашей задачи бесплатно в
-              Telegram или по телефону. Если хотите сборку на ваш бюджет — напишите сумму и задачи,
+              MAX (без VPN), Telegram или по телефону. Если хотите сборку на ваш бюджет — напишите сумму и задачи,
               соберём оптимальный ПК от 1 500 ₽ за работу.
             </p>
           </details>
@@ -585,11 +585,24 @@
           </p>
 
           <div class="contact-cards">
-            <a href="https://t.me/Treiserrr" target="_blank" rel="noopener noreferrer" class="contact-card">
-              <span class="mono">TELEGRAM</span>
-              <strong>@Treiserrr</strong>
-              <small>Быстрее всего отвечаю 24/7 — можно сразу скинуть фото или список деталей</small>
-            </a>
+            <div class="contact-messengers">
+              <a
+                href="https://max.ru/u/f9LHodD0cOL9maAmcjwn6V0RgvWqahAaWBgwAniydLc-QMGG4YThbJCxDRo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card contact-card-max"
+              >
+                <span class="mono">MAX · БЕЗ VPN</span>
+                <strong>Данил в MAX</strong>
+                <small>Работает в России без VPN — удобно с любого телефона</small>
+              </a>
+
+              <a href="https://t.me/Treiserrr" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <span class="mono">TELEGRAM</span>
+                <strong>@Treiserrr</strong>
+                <small>Быстрый чат 24/7 — можно сразу скинуть фото или сборку</small>
+              </a>
+            </div>
 
             <a href="tel:+79992415868" class="contact-card">
               <span class="mono">ТЕЛЕФОН / WHATSAPP</span>
@@ -618,8 +631,8 @@
               <input id="clientName" name="name" type="text" maxlength="80" placeholder="Например, Алексей" required />
             </div>
             <div class="field">
-              <label for="clientContact">Telegram или телефон</label>
-              <input id="clientContact" name="contact" type="text" maxlength="100" placeholder="@username или +7..." required />
+              <label for="clientContact">MAX, Telegram или телефон</label>
+              <input id="clientContact" name="contact" type="text" maxlength="100" placeholder="Номер для MAX, @username или +7..." required />
             </div>
           </div>
 
@@ -646,6 +659,20 @@
             ></textarea>
           </div>
 
+          <div class="field">
+            <label>Куда удобнее отправить заявку?</label>
+            <div class="channel-switch" role="radiogroup" aria-label="Выбор мессенджера для отправки">
+              <button type="button" class="channel-btn is-active" data-channel="max" aria-pressed="true">
+                <strong>MAX (без VPN)</strong>
+                <small>Работает по всей РФ без ВПН</small>
+              </button>
+              <button type="button" class="channel-btn" data-channel="tg" aria-pressed="false">
+                <strong>Telegram (@Treiserrr)</strong>
+                <small>Сразу подставит текст в чат</small>
+              </button>
+            </div>
+          </div>
+
           <div class="form-actions">
             <button type="submit" class="btn btn-primary" id="submitBtn">Отправить заявку</button>
             <button type="button" class="btn btn-ghost" id="copyPreviewBtn">Скопировать текст</button>
@@ -657,15 +684,29 @@
               <span class="mono" id="formResultStatus">Скопировано / готово к отправке</span>
             </div>
             <pre class="form-preview" id="formPreview"></pre>
-            <a
-              id="tgSendLink"
-              href="https://t.me/Treiserrr"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              Открыть Telegram (@Treiserrr) и отправить
-            </a>
+            <div class="result-actions">
+              <a
+                id="maxSendLink"
+                href="https://max.ru/u/f9LHodD0cOL9maAmcjwn6V0RgvWqahAaWBgwAniydLc-QMGG4YThbJCxDRo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Отправить в MAX (без VPN)
+              </a>
+              <a
+                id="tgSendLink"
+                href="https://t.me/Treiserrr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost btn-sm"
+              >
+                Отправить в Telegram
+              </a>
+            </div>
+            <p class="result-hint" id="resultHint">
+              Текст заявки уже скопирован — в MAX просто откройте чат и нажмите «Вставить».
+            </p>
           </div>
         </form>
       </div>
@@ -678,7 +719,7 @@
         <strong>Трейсер Компьютерс</strong> · Мастер Данил · Санкт-Петербург, метро Пушкинская или г. Чайковский, Пермский край
       </div>
       <div class="mono footer-note">
-        Ежедневно 24/7 · +7 (999) 241-58-68 · @Treiserrr
+        Ежедневно 24/7 · +7 (999) 241-58-68 · MAX · @Treiserrr
       </div>
     </div>
   </footer>

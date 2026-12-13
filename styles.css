@@ -936,6 +936,20 @@ textarea {
   gap: 12px;
 }
 
+.contact-messengers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contact-card-max {
+  border-color: rgba(129, 140, 248, 0.32);
+}
+
+.contact-card-max span {
+  color: #a5b4fc;
+}
+
 .contact-card {
   display: flex;
   flex-direction: column;
@@ -1006,6 +1020,48 @@ textarea {
 .field select:focus,
 .field textarea:focus {
   border-color: var(--accent);
+}
+
+.channel-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.channel-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(9, 12, 18, 0.75);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.channel-btn small {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.channel-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.result-hint {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .form-actions {
@@ -1110,6 +1166,8 @@ textarea {
   .steps-grid,
   .form-row,
   .preset-tabs,
+  .contact-messengers,
+  .channel-switch,
   .hero-metrics {
     grid-template-columns: 1fr;
   }

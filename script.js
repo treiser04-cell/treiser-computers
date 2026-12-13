@@ -250,8 +250,49 @@
   const botcheckInput = document.getElementById('botcheck');
   const formResultTitle = document.getElementById('formResultTitle');
   const formResultStatus = document.getElementById('formResultStatus');
+  const maxSendLink = document.getElementById('maxSendLink');
+  const resultHint = document.getElementById('resultHint');
+  const channelBtns = document.querySelectorAll('.channel-btn');
 
-  function showPreview(titleText = 'Заявка готова!', statusText = 'Скопировано / готово к отправке') {
+  let preferredChannel = 'max';
+
+  function updateChannelButtons() {
+    channelBtns.forEach((btn) => {
+      const isSelected = btn.dataset.channel === preferredChannel;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    if (maxSendLink && tgSendLink) {
+      maxSendLink.classList.toggle('btn-primary', preferredChannel === 'max');
+      maxSendLink.classList.toggle('btn-ghost', preferredChannel !== 'max');
+      tgSendLink.classList.toggle('btn-primary', preferredChannel === 'tg');
+      tgSendLink.classList.toggle('btn-ghost', preferredChannel !== 'tg');
+    }
+
+    if (resultHint) {
+      resultHint.textContent =
+        preferredChannel === 'max'
+          ? 'Текст заявки уже скопирован — в MAX просто откройте диалог и нажмите «Вставить».'
+          : 'Нажмите «Отправить в Telegram» — текст заявки подставится в чат автоматически (либо отправьте в MAX).';
+    }
+  }
+
+  channelBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      preferredChannel = btn.dataset.channel === 'tg' ? 'tg' : 'max';
+      updateChannelButtons();
+    });
+  });
+
+  if (maxSendLink) {
+    maxSendLink.addEventListener('click', async () => {
+      const message = buildRequestMessage();
+      await copyToClipboard(message);
+    });
+  }
+
+  function showPreview(titleText = 'Заявка готова!', statusText = 'Выберите MAX или Telegram ниже') {
     const message = buildRequestMessage();
     if (formResultTitle) formResultTitle.textContent = titleText;
     if (formResultStatus) formResultStatus.textContent = statusText;
@@ -261,6 +302,7 @@
       const encoded = encodeURIComponent(message);
       tgSendLink.href = `https://t.me/Treiserrr?text=${encoded}`;
     }
+    updateChannelButtons();
     return message;
   }
 
@@ -278,7 +320,7 @@
 
       const message = showPreview(
         'Заявка сформирована!',
-        'Отправляем письмо на почту (или отправьте в Telegram)...',
+        'Отправляем на почту и готовим MAX / Telegram...',
       );
       await copyToClipboard(message);
 
@@ -305,6 +347,7 @@
             name: clientName.value.trim(),
             contact: clientContact.value.trim(),
             service: serviceSelect?.value || 'Бесплатная консультация',
+            preferred_channel: preferredChannel === 'max' ? 'MAX' : 'Telegram',
             message: clientDetails.value.trim(),
             botcheck: false,
           }),
@@ -319,12 +362,12 @@
         }
 
         if (response.ok && result.success) {
-          showPreview('Заявка отправлена!', 'Письмо доставлено на почту мастера');
+          showPreview('Заявка отправлена!', 'Письмо доставлено · можно продублировать в MAX или Telegram');
         } else {
-          showPreview('Заявка сформирована!', 'Отправьте в Telegram @Treiserrr');
+          showPreview('Заявка сформирована!', 'Отправьте в MAX или Telegram');
         }
       } catch {
-        showPreview('Заявка сформирована!', 'Нет связи с почтовым сервисом — отправьте в Telegram');
+        showPreview('Заявка сформирована!', 'Выберите удобный способ: MAX (без VPN) или Telegram');
       } finally {
         clearTimeout(timeoutId);
         if (submitBtn) {
